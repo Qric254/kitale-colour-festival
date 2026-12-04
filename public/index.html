@@ -250,6 +250,8 @@ footer a{color:var(--ink);font-weight:700}
         <input id="name" autocomplete="name" placeholder="Name on the ticket">
         <label for="phone">Safaricom number to pay with</label>
         <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXX">
+        <label for="email">Email for your ticket</label>
+        <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">
         <p class="err" id="err" role="alert"></p>
         <button class="send pay" id="pay" type="button" disabled>Pay with M-Pesa</button>
         <p class="after" id="payStatus" aria-live="polite">Payment goes to till 1481732, name LEONE SHIUNDU WALIUBA (festival organiser).</p>
@@ -257,7 +259,7 @@ footer a{color:var(--ink);font-weight:700}
       <div class="step s3">
         <span class="step-num" aria-hidden="true">3</span>
         <h3>Get your ticket</h3>
-        <div id="ticketWait" class="hint">Your QR ticket appears here as soon as M-Pesa confirms your payment.</div>
+        <div id="ticketWait" class="hint">Your QR ticket appears here as soon as M-Pesa confirms your payment, and we email a copy to you.</div>
         <div id="ticketBox" class="ticketbox" hidden>
           <img id="qr" alt="Your ticket QR code" width="220" height="220">
           <div class="tk-no" id="tkNo"></div>
@@ -366,12 +368,14 @@ TYPES.forEach(t => {
 
 const total = () => TYPES.reduce((s,t) => s + qty[t.id]*t.price, 0);
 const $ = id => document.getElementById(id);
-const els = {name:$("name"), phone:$("phone"), code:$("code"), err:$("err"), err2:$("err2"), send:$("send"), pay:$("pay"), status:$("payStatus")};
+const els = {name:$("name"), phone:$("phone"), email:$("email"), code:$("code"), err:$("err"), err2:$("err2"), send:$("send"), pay:$("pay"), status:$("payStatus")};
+const validEmail = () => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(els.email.value.trim());
 const validPhone = () => /^(\+?254|0)[17]\d{8}$/.test(els.phone.value.replace(/\s|-/g,""));
 function payProblems(){
   if (total() === 0) return "Add at least one ticket in step 1.";
   if (els.name.value.trim().length < 2) return "Enter your full name.";
   if (!validPhone()) return "Enter a valid Safaricom number, like 0712 345 678.";
+  if (!validEmail()) return "Enter your email address so we can send your ticket.";
   return "";
 }
 function manualProblems(){
@@ -386,7 +390,7 @@ function update(){
   els.pay.textContent = total() ? "Pay " + fmt(total()) + " with M-Pesa" : "Pay with M-Pesa";
   els.send.disabled = manualProblems() !== "";
 }
-["name","phone"].forEach(k => {
+["name","phone","email"].forEach(k => {
   els[k].addEventListener("input", () => { els.err.textContent = ""; update(); });
   els[k].addEventListener("blur", () => { if (els[k].value) els.err.textContent = payProblems(); });
 });
@@ -436,7 +440,7 @@ async function poll(id, started){
   try {
     const r = await fetch("/.netlify/functions/status?id=" + encodeURIComponent(id));
     const o = await r.json();
-    if (o.status === "paid") { busy = false; update(); els.status.textContent = "Payment received. Your ticket is ready below."; showTicket(o); return; }
+    if (o.status === "paid") { busy = false; update(); els.status.textContent = "Payment received. Your ticket is ready below, and a copy is on its way to " + els.email.value.trim() + "."; showTicket(o); return; }
     if (o.status === "failed") { busy = false; update(); els.status.textContent = "Payment not completed (" + (o.reason || "cancelled") + "). You can try again."; return; }
     if (o.status === "underpaid") { busy = false; update(); els.status.textContent = "We received less than the total. WhatsApp 0717 396 561 and we’ll sort it out."; return; }
   } catch {}
@@ -448,7 +452,7 @@ els.pay.addEventListener("click", async () => {
   els.status.textContent = "Sending the M-Pesa prompt to your phone…";
   try {
     const r = await fetch("/.netlify/functions/stk", {method:"POST", headers:{"Content-Type":"application/json"},
-      body: JSON.stringify({name: els.name.value.trim(), phone: els.phone.value.trim(), items: qty})});
+      body: JSON.stringify({name: els.name.value.trim(), phone: els.phone.value.trim(), email: els.email.value.trim(), items: qty})});
     const j = await r.json();
     if (!r.ok) throw new Error(j.error || "Could not send the prompt.");
     els.status.textContent = "Check your phone and enter your M-Pesa PIN to pay " + fmt(j.amount) + ". Waiting for confirmation…";
@@ -463,7 +467,7 @@ els.send.addEventListener("click", () => {
   const p = manualProblems();
   if (p) { els.err2.textContent = p; return; }
   const lines = TYPES.filter(t => qty[t.id] > 0).map(t => `${qty[t.id]} × ${t.name} (${fmt(qty[t.id]*t.price)})`);
-  const msg = ["Kitale Colour Festival – ticket order","","Name: " + els.name.value.trim(),"Phone: " + els.phone.value.trim(),"",...lines,"Total: " + fmt(total()),"","M-Pesa code: " + els.code.value.trim(),"Paid to till: " + TILL].join("\n");
+  const msg = ["Kitale Colour Festival – ticket order","","Name: " + els.name.value.trim(),"Phone: " + els.phone.value.trim(),"Email: " + els.email.value.trim(),"",...lines,"Total: " + fmt(total()),"","M-Pesa code: " + els.code.value.trim(),"Paid to till: " + TILL].join("\n");
   window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
 });
 $("copyBtn").addEventListener("click", async e => {
@@ -472,6 +476,16 @@ $("copyBtn").addEventListener("click", async e => {
   setTimeout(() => e.target.textContent = "Copy", 2000);
 });
 update();
+// Opening the link from the ticket email shows the ticket again.
+(async () => {
+  const t = new URLSearchParams(location.search).get("t");
+  if (!t) return;
+  try {
+    const r = await fetch("/.netlify/functions/status?id=" + encodeURIComponent(t));
+    const o = await r.json();
+    if (o.status === "paid") { els.status.textContent = "Here is your ticket."; showTicket(o); }
+  } catch {}
+})();
 </script>
 </body>
 </html>
