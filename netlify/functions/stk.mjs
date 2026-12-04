@@ -2,6 +2,7 @@
 // Works out the price on the server, sends the M-Pesa prompt, saves the order as pending.
 import { getStore } from "@netlify/blobs";
 import { TICKETS, normalisePhone, stkPush, json } from "../lib/mpesa.mjs";
+import { validEmail } from "../lib/email.mjs";
 
 export default async (req) => {
   if (req.method !== "POST") return json({ error: "Use POST" }, 405);
@@ -12,6 +13,8 @@ export default async (req) => {
   const phone = normalisePhone(input.phone);
   if (name.length < 2) return json({ error: "Enter your full name." }, 400);
   if (!phone) return json({ error: "Enter a valid Safaricom number, like 0712 345 678." }, 400);
+  const email = String(input.email || "").trim().toLowerCase().slice(0, 120);
+  if (!validEmail(email)) return json({ error: "Enter a valid email address so we can send your ticket." }, 400);
 
   const items = {};
   let amount = 0, admits = 0;
@@ -35,7 +38,7 @@ export default async (req) => {
 
   const orders = getStore("orders");
   await orders.setJSON(res.CheckoutRequestID, {
-    name, phone, items, amount, admits,
+    name, phone, email, items, amount, admits,
     status: "pending", created: Date.now(),
   });
 
