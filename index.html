@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kitale Colour Festival – Sun 20 Dec 2026, Ndura Complex</title>
+<meta name="description" content="Kitale Colour Festival: Sunday 20th December 2026, 10am–8pm at Ndura Complex, Kitale. Top DJs, artists, colour throws, food, thrift and a kids area. Early bird KES 250.">
+<meta property="og:title" content="Kitale Colour Festival – Sun 20 Dec">
+<meta property="og:description" content="Top DJs, artists and colour at Ndura Complex, Kitale. Early bird KES 250.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --magenta:#E0147C; --saffron:#FFB300; --teal:#00A3A3; --violet:#6A3BD6; --lime:#5FA82E;
+  --bg:#FFFFFF; --surface:#F6F3FB; --ink:#1C1430; --muted:#5D5570; --line:#E3DDEE;
+  --nav:rgba(255,255,255,.88); --wa:#128C4A;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#140E22; --surface:#201833; --ink:#F4F0FA; --muted:#B4AACB; --line:#342A4C;
+    --nav:rgba(20,14,34,.88); --wa:#1E9E55; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#140E22; --surface:#201833; --ink:#F4F0FA; --muted:#B4AACB; --line:#342A4C;
+  --nav:rgba(20,14,34,.88); --wa:#1E9E55; color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--nav);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+h1,h2,h3,.display{font-family:"Bricolage Grotesque","Arial Black",system-ui,sans-serif}
+h2{font-weight:800;font-size:clamp(30px,7vw,44px);line-height:1.05;margin:0 0 8px;letter-spacing:-.01em}
+h3{font-weight:800;font-size:20px;margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 28px;max-width:52ch}
+section{padding:64px 0;border-top:2px solid var(--line)}
+a{color:inherit}
+button,input{font:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+
+/* Nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--nav);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.brand{font-family:"Bricolage Grotesque","Arial Black",sans-serif;font-weight:800;font-size:20px;text-decoration:none;margin-right:auto;white-space:nowrap}
+.brand span{color:var(--magenta)}
+.links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+.cta{background:var(--magenta);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:9px 16px;border-radius:999px;white-space:nowrap}
+@media (max-width:640px){.links{display:none}}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:72px 0 64px;isolation:isolate}
+.burst{position:absolute;border-radius:50%;filter:blur(32px);opacity:.85;z-index:-1;animation:puff 1.2s ease-out both}
+.b1{width:340px;height:340px;background:var(--magenta);top:-90px;left:-100px}
+.b2{width:280px;height:280px;background:var(--saffron);top:10px;right:-80px;animation-delay:.12s}
+.b3{width:260px;height:260px;background:var(--teal);bottom:-110px;left:35%;animation-delay:.24s}
+.b4{width:150px;height:150px;background:var(--violet);top:50%;left:-40px;animation-delay:.36s}
+.b5{width:120px;height:120px;background:var(--lime);bottom:10px;right:8%;animation-delay:.48s}
+@keyframes puff{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:.85}}
+@media (prefers-reduced-motion: reduce){.burst{animation:none}}
+.presents{font-size:14px;font-weight:500;margin:0 0 12px}
+h1{font-weight:800;font-size:clamp(56px,14vw,120px);line-height:.86;letter-spacing:-.025em;margin:0;max-width:9ch}
+.when{margin:26px 0 0;font-size:20px;font-weight:700}
+.where{margin:2px 0 0;font-size:18px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;padding:14px 24px;border-radius:999px;font-weight:700;text-decoration:none;font-size:17px}
+.btn-main{background:var(--ink);color:var(--bg)}
+.btn-ghost{border:2px solid var(--ink)}
+.countdown{display:flex;gap:10px;margin-top:32px}
+.cd{background:var(--bg);border-radius:12px;padding:10px 12px;min-width:68px;text-align:center}
+.cd b{display:block;font-family:"Bricolage Grotesque","Arial Black",sans-serif;font-size:30px;line-height:1}
+.cd small{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+
+/* What's on */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px 32px}
+.feature{border-left:5px solid var(--c);padding-left:16px}
+.feature p{margin:0;color:var(--muted);font-size:16px}
+
+/* Lineup */
+.lineup{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.act{aspect-ratio:1;border-radius:16px;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;color:#fff;position:relative;overflow:hidden}
+.act::after{content:"?";position:absolute;top:6px;right:14px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:64px;opacity:.35}
+.act b{font-family:"Bricolage Grotesque","Arial Black",sans-serif;font-size:20px;line-height:1.1}
+.act small{font-size:13px;opacity:.9}
+.note{margin:18px 0 0;color:var(--muted);font-size:15px}
+
+/* Schedule */
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.timeline li:last-child{border-bottom:none}
+.time{font-family:"Bricolage Grotesque","Arial Black",sans-serif;font-weight:800;font-size:18px}
+.timeline p{margin:0;color:var(--muted);font-size:16px}
+.timeline .hl .time{color:var(--magenta)}
+
+/* Tickets */
+.tix{display:grid;grid-template-columns:1fr;gap:0;max-width:620px}
+.step{padding:24px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:none}
+.step-num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;font-weight:700;font-size:15px;color:#fff;margin-bottom:8px}
+.s1 .step-num{background:var(--magenta)} .s2 .step-num{background:var(--teal)} .s3 .step-num{background:var(--violet)}
+.hint{color:var(--muted);margin:0 0 14px;font-size:15px}
+.ticket{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ticket:last-of-type{border-bottom:none}
+.t-name{font-weight:700}
+.t-price{color:var(--muted);font-size:15px}
+.stepper{display:flex;align-items:center;gap:4px}
+.stepper button{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.stepper button:disabled{opacity:.35;cursor:default}
+.qty{min-width:28px;text-align:center;font-weight:700;font-size:18px}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;padding:14px 16px;background:var(--surface);border-radius:12px}
+.total strong{font-family:"Bricolage Grotesque","Arial Black",sans-serif;font-size:28px}
+.till{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;background:var(--surface);border-radius:12px}
+.till-label{font-size:14px;color:var(--muted)}
+.till-num{font-family:"Bricolage Grotesque","Arial Black",sans-serif;font-weight:800;font-size:32px;letter-spacing:.05em;line-height:1.1}
+.copy{border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px;cursor:pointer}
+ol.how{margin:14px 0 0;padding-left:22px;font-size:15px}
+label{display:block;font-weight:700;margin:16px 0 6px;font-size:15px}
+input{width:100%;padding:13px 14px;font-size:17px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input:focus{outline:none;border-color:var(--violet)}
+.err{color:var(--magenta);font-size:14px;margin:6px 0 0}
+.send{display:block;width:100%;margin-top:22px;padding:16px;border:none;border-radius:999px;background:var(--wa);color:#fff;font-weight:700;font-size:18px;cursor:pointer}
+.send:disabled{opacity:.45;cursor:default}
+.ticketbox{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.ticketbox[hidden]{display:none}
+.ticketbox img{background:#fff;padding:10px;border-radius:12px}
+.tk-no{font-weight:800;font-size:24px;color:var(--magenta);margin-top:6px}
+.tk-line{color:var(--ink);font-size:16px}
+.dl{text-align:center;text-decoration:none;background:var(--magenta)}
+.pay{background:var(--lime)}
+.manual{margin-top:24px;background:var(--surface);border-radius:18px;padding:18px 20px}
+.manual label{display:block}
+.after{font-size:15px;color:var(--muted);margin:12px 0 0}
+
+/* Info */
+.info-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px 40px;margin-bottom:36px}
+.info-cols p{margin:0;color:var(--muted);font-size:16px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--magenta)}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--muted);font-size:16px}
+
+footer{border-top:2px solid var(--line);padding:36px 0 44px;font-size:15px;color:var(--muted)}
+footer .big{font-family:"Bricolage Grotesque","Arial Black",sans-serif;font-weight:800;font-size:26px;color:var(--ink);margin:0 0 8px}
+footer a{color:var(--ink);font-weight:700}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">Kitale <span>Colour</span> Fest</a>
+    <div class="links">
+      <a href="#whats-on">What’s on</a>
+      <a href="#lineup">Lineup</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#info">Info</a>
+    </div>
+    <a class="cta" href="#tickets">Tickets</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="burst b1"></div><div class="burst b2"></div><div class="burst b3"></div><div class="burst b4"></div><div class="burst b5"></div>
+  <div class="wrap">
+    <p class="presents">Bass House Ent & PM Audio Events present</p>
+    <h1>Kitale Colour Festival</h1>
+    <p class="when">Sunday 20th December 2026 · 10am–8pm</p>
+    <p class="where">Ndura Complex, Kitale</p>
+    <div class="hero-ctas">
+      <a class="btn btn-main" href="#tickets">Get tickets from KES 250</a>
+      <a class="btn btn-ghost" href="#whats-on">See what’s on</a>
+    </div>
+    <div class="countdown" id="countdown" aria-label="Countdown to the festival">
+      <div class="cd"><b id="cd-d">–</b><small>Days</small></div>
+      <div class="cd"><b id="cd-h">–</b><small>Hours</small></div>
+      <div class="cd"><b id="cd-m">–</b><small>Mins</small></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="whats-on">
+  <div class="wrap">
+    <h2>One day. Every colour.</h2>
+    <p class="lead">Ten hours of music, colour and good vibes, made for coming home to Kitale for the holidays.</p>
+    <div class="grid">
+      <div class="feature" style="--c:var(--magenta)"><h3>Top DJs & artists</h3><p>Back-to-back sets from midday into the evening.</p></div>
+      <div class="feature" style="--c:var(--saffron)"><h3>Colour throws</h3><p>A countdown and a colour blast every hour, with one giant throw before sunset.</p></div>
+      <div class="feature" style="--c:var(--teal)"><h3>Gaming area</h3><p>Games and challenges between sets.</p></div>
+      <div class="feature" style="--c:var(--violet)"><h3>Bar</h3><p>Cold drinks all day. 18+ with ID only.</p></div>
+      <div class="feature" style="--c:var(--lime)"><h3>Food & thrift stalls</h3><p>Local food, snacks and thrift fashion from Kitale vendors.</p></div>
+      <div class="feature" style="--c:var(--magenta)"><h3>Kids area</h3><p>A separate, supervised space away from the bar and the main throw zone.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="lineup">
+  <div class="wrap">
+    <h2>Lineup</h2>
+    <p class="lead">Names drop one by one. Check back, or watch our WhatsApp Status.</p>
+    <div class="lineup">
+      <div class="act" style="background:var(--magenta)"><small>Headliner</small><b>Revealing soon</b></div>
+      <div class="act" style="background:var(--teal)"><small>Artist</small><b>Revealing soon</b></div>
+      <div class="act" style="background:var(--violet)"><small>DJ</small><b>Revealing soon</b></div>
+      <div class="act" style="background:#C98A00"><small>DJ</small><b>Revealing soon</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="schedule">
+  <div class="wrap">
+    <h2>The day</h2>
+    <p class="lead">Colour throws happen in daylight; the evening belongs to the DJs.</p>
+    <ol class="timeline">
+      <li><span class="time">10:00</span><div><h3>Gates open</h3><p>Stalls, gaming and the kids area go live.</p></div></li>
+      <li class="hl"><span class="time">12:00–17:00</span><div><h3>Hourly colour throws</h3><p>Every hour on the hour, with DJs warming up the crowd.</p></div></li>
+      <li class="hl"><span class="time">17:30</span><div><h3>The big throw</h3><p>Everyone, all at once, before the sun goes down.</p></div></li>
+      <li><span class="time">18:00–20:00</span><div><h3>Evening sets</h3><p>Artists and DJs close the night.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="tickets">
+  <div class="wrap">
+    <h2>Tickets</h2>
+    <p class="lead">Gate tickets are KES 400 on the day. Buy now and pay less. Children below 6 years enter free.</p>
+    <div class="tix">
+      <div class="step s1">
+        <span class="step-num" aria-hidden="true">1</span>
+        <h3>Pick your tickets</h3>
+        <div id="ticketList"></div>
+        <div class="total"><span>Total to pay</span><strong id="total">KES 0</strong></div>
+      </div>
+      <div class="step s2">
+        <span class="step-num" aria-hidden="true">2</span>
+        <h3>Pay with M-Pesa</h3>
+        <p class="hint">We send an M-Pesa prompt to your phone. Enter your PIN to pay.</p>
+        <label for="name">Full name</label>
+        <input id="name" autocomplete="name" placeholder="Name on the ticket">
+        <label for="phone">Safaricom number to pay with</label>
+        <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXX">
+        <p class="err" id="err" role="alert"></p>
+        <button class="send pay" id="pay" type="button" disabled>Pay with M-Pesa</button>
+        <p class="after" id="payStatus" aria-live="polite">Payment goes to till 1481732, name LEONE SHIUNDU WALIUBA (festival organiser).</p>
+      </div>
+      <div class="step s3">
+        <span class="step-num" aria-hidden="true">3</span>
+        <h3>Get your ticket</h3>
+        <div id="ticketWait" class="hint">Your QR ticket appears here as soon as M-Pesa confirms your payment.</div>
+        <div id="ticketBox" class="ticketbox" hidden>
+          <img id="qr" alt="Your ticket QR code" width="220" height="220">
+          <div class="tk-no" id="tkNo"></div>
+          <div class="tk-line" id="tkName"></div>
+          <div class="tk-line" id="tkItems"></div>
+          <div class="tk-line" id="tkAdmits"></div>
+          <a class="send dl" id="dl" download="kcf-ticket.png">Download ticket</a>
+          <p class="after">Screenshot or download it. Show the QR at the gate. One scan per ticket.</p>
+        </div>
+      </div>
+    </div>
+    <details class="manual">
+      <summary>Prompt not coming? Pay manually instead</summary>
+      <div class="till">
+        <div>
+          <div class="till-label">Buy Goods till number</div>
+          <div class="till-num" id="tillNum">1481732</div>
+          <div class="till-label">Name: LEONE SHIUNDU WALIUBA</div>
+        </div>
+        <button class="copy" id="copyBtn" type="button">Copy</button>
+      </div>
+      <ol class="how">
+        <li>Open M-Pesa, choose Lipa na M-Pesa, then Buy Goods and Services</li>
+        <li>Enter till 1481732 and pay the total from step 1</li>
+        <li>Enter the M-Pesa code below and send your order on WhatsApp. We reply with your ticket.</li>
+      </ol>
+      <label for="code">M-Pesa confirmation code</label>
+      <input id="code" autocapitalize="characters" autocomplete="off" placeholder="e.g. TLK3AB9XYZ" maxlength="10">
+      <p class="err" id="err2" role="alert"></p>
+      <button class="send" id="send" type="button" disabled>Send order on WhatsApp</button>
+    </details>
+  </div>
+</section>
+
+<section id="info">
+  <div class="wrap">
+    <h2>Good to know</h2>
+    <p class="lead">Everything you need before you come.</p>
+    <div class="info-cols">
+      <div><h3>Venue</h3><p>Ndura Complex, Kitale. Gates open at 10am and close at 8pm.</p></div>
+      <div><h3>What to wear</h3><p>White clothes show the colour best. Bring sunglasses, and wear shoes and clothes you don’t mind getting colourful.</p></div>
+      <div><h3>Safe colours</h3><p>We use skin-safe, cornstarch-based colour powder. Keep it away from your eyes and mouth.</p></div>
+    </div>
+    <details><summary>Do kids need tickets?</summary><p>Children below 6 years enter free. Older children need a ticket. Kids stay with a parent or guardian and have their own area away from the bar.</p></details>
+    <details><summary>How do I get my ticket after paying?</summary><p>Pay with the M-Pesa prompt in the Tickets section and your QR ticket appears right away. Download or screenshot it and show it at the gate.</p></details>
+    <details><summary>Can I buy tickets at the gate?</summary><p>Yes, at KES 400. Buying early saves you money.</p></details>
+    <details><summary>Is the colour included?</summary><p>Colour packs will be available at the venue, and the hourly throws are open to everyone.</p></details>
+    <details><summary>Will there be alcohol?</summary><p>Yes, at the bar for guests aged 18 and over. Bring your ID.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="big">See you in colour.</p>
+    <p>Questions? WhatsApp <a href="https://wa.me/254717396561">0717 396 561</a> or call <a href="tel:0708345938">0708 345 938</a>.</p>
+    <p>Presented by Bass House Ent & PM Audio Events.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+const WHATSAPP = "254717396561";
+const TILL = "1481732";
+const TYPES = [
+  {id:"early", name:"Early bird", note:"1 person", price:250},
+  {id:"couple", name:"Couple", note:"2 people", price:500},
+  {id:"group", name:"Group of 5", note:"5 people", price:1400}
+];
+const qty = {early:0, couple:0, group:0};
+const fmt = n => "KES " + n.toLocaleString("en-KE");
+
+// Countdown to 20 Dec 2026, 10:00 East Africa Time (UTC+3)
+const START = new Date("2026-12-20T10:00:00+03:00").getTime();
+function tick(){
+  const diff = START - Date.now();
+  const box = document.getElementById("countdown");
+  if (diff <= 0){ box.innerHTML = '<div class="cd"><b>Today</b><small>See you there</small></div>'; return; }
+  const d = Math.floor(diff/864e5), h = Math.floor(diff%864e5/36e5), m = Math.floor(diff%36e5/6e4);
+  document.getElementById("cd-d").textContent = d;
+  document.getElementById("cd-h").textContent = h;
+  document.getElementById("cd-m").textContent = m;
+}
+tick(); setInterval(tick, 30000);
+
+const list = document.getElementById("ticketList");
+TYPES.forEach(t => {
+  const row = document.createElement("div");
+  row.className = "ticket";
+  row.innerHTML = `<div><div class="t-name"></div><div class="t-price"></div></div>
+    <div class="stepper"><button type="button" data-d="-1">−</button><span class="qty">0</span><button type="button" data-d="1">+</button></div>`;
+  row.querySelector(".t-name").textContent = t.name;
+  row.querySelector(".t-price").textContent = fmt(t.price) + " · " + t.note;
+  const [minus, plus] = row.querySelectorAll("button");
+  minus.setAttribute("aria-label", "Remove one " + t.name);
+  plus.setAttribute("aria-label", "Add one " + t.name);
+  [minus, plus].forEach(b => b.addEventListener("click", () => {
+    qty[t.id] = Math.max(0, Math.min(20, qty[t.id] + Number(b.dataset.d)));
+    row.querySelector(".qty").textContent = qty[t.id];
+    minus.disabled = qty[t.id] === 0;
+    update();
+  }));
+  minus.disabled = true;
+  list.appendChild(row);
+});
+
+const total = () => TYPES.reduce((s,t) => s + qty[t.id]*t.price, 0);
+const $ = id => document.getElementById(id);
+const els = {name:$("name"), phone:$("phone"), code:$("code"), err:$("err"), err2:$("err2"), send:$("send"), pay:$("pay"), status:$("payStatus")};
+const validPhone = () => /^(\+?254|0)[17]\d{8}$/.test(els.phone.value.replace(/\s|-/g,""));
+function payProblems(){
+  if (total() === 0) return "Add at least one ticket in step 1.";
+  if (els.name.value.trim().length < 2) return "Enter your full name.";
+  if (!validPhone()) return "Enter a valid Safaricom number, like 0712 345 678.";
+  return "";
+}
+function manualProblems(){
+  const p = payProblems(); if (p) return p;
+  if (!/^[A-Z0-9]{10}$/.test(els.code.value.trim())) return "The M-Pesa code is 10 letters and numbers, from your confirmation SMS.";
+  return "";
+}
+let busy = false;
+function update(){
+  $("total").textContent = fmt(total());
+  els.pay.disabled = busy || payProblems() !== "";
+  els.pay.textContent = total() ? "Pay " + fmt(total()) + " with M-Pesa" : "Pay with M-Pesa";
+  els.send.disabled = manualProblems() !== "";
+}
+["name","phone"].forEach(k => {
+  els[k].addEventListener("input", () => { els.err.textContent = ""; update(); });
+  els[k].addEventListener("blur", () => { if (els[k].value) els.err.textContent = payProblems(); });
+});
+els.code.addEventListener("input", () => { els.code.value = els.code.value.toUpperCase().replace(/[^A-Z0-9]/g,""); els.err2.textContent = ""; update(); });
+
+const NAMES = {early:"Early bird", couple:"Couple", group:"Group of 5"};
+function showTicket(o){
+  const data = ["KCF", o.ticket, o.name, o.admits, o.receipt || ""].join("|");
+  const q = qrcode(0, "M"); q.addData(data); q.make();
+  const qrUrl = q.createDataURL(8, 2);
+  $("qr").src = qrUrl;
+  $("tkNo").textContent = o.ticket;
+  $("tkName").textContent = o.name;
+  $("tkItems").textContent = Object.entries(o.items).map(([k,v]) => v + " × " + NAMES[k]).join(", ") + " · " + fmt(o.amount);
+  $("tkAdmits").textContent = "Admits " + o.admits + " · Sun 20 Dec 2026 · Ndura Complex";
+  $("ticketWait").hidden = true; $("ticketBox").hidden = false;
+  drawTicket(qrUrl, o);
+  try { localStorage.setItem("kcf-last-ticket", JSON.stringify(o)); } catch {}
+  $("ticketBox").scrollIntoView({behavior:"smooth", block:"center"});
+}
+function drawTicket(qrUrl, o){
+  const c = document.createElement("canvas"); c.width = 720; c.height = 1000;
+  const x = c.getContext("2d");
+  const g = x.createLinearGradient(0,0,720,1000); g.addColorStop(0,"#E0147C"); g.addColorStop(.5,"#140E22"); g.addColorStop(1,"#00A3A3");
+  x.fillStyle = g; x.fillRect(0,0,720,1000);
+  x.fillStyle = "#fff"; x.font = "800 56px system-ui, sans-serif"; x.fillText("Kitale Colour", 50, 110); x.fillText("Festival", 50, 175);
+  x.font = "500 26px system-ui, sans-serif"; x.fillText("Sun 20 Dec 2026 · 10am–8pm · Ndura Complex", 50, 225);
+  x.fillStyle = "#fff"; x.beginPath(); x.roundRect(50, 270, 620, 660, 24); x.fill();
+  const img = new Image();
+  img.onload = () => {
+    x.drawImage(img, 210, 300, 300, 300);
+    x.fillStyle = "#E0147C"; x.font = "800 44px system-ui, sans-serif"; x.textAlign = "center"; x.fillText(o.ticket, 360, 660);
+    x.fillStyle = "#1C1430"; x.font = "700 32px system-ui, sans-serif"; x.fillText(o.name, 360, 715);
+    x.font = "500 26px system-ui, sans-serif"; x.fillText($("tkItems").textContent, 360, 765);
+    x.fillStyle = "#00A3A3"; x.font = "800 34px system-ui, sans-serif"; x.fillText("ADMITS " + o.admits, 360, 820);
+    x.fillStyle = "#5D5570"; x.font = "500 22px system-ui, sans-serif"; x.fillText("M-Pesa " + (o.receipt || "") + " · One scan per ticket", 360, 880);
+    $("dl").href = c.toDataURL("image/png"); $("dl").download = o.ticket + ".png";
+  };
+  img.src = qrUrl;
+}
+async function poll(id, started){
+  if (Date.now() - started > 120000) {
+    busy = false; update();
+    els.status.textContent = "We haven’t received confirmation yet. If you paid, WhatsApp 0717 396 561 with your M-Pesa SMS and we’ll send your ticket.";
+    return;
+  }
+  try {
+    const r = await fetch("/.netlify/functions/status?id=" + encodeURIComponent(id));
+    const o = await r.json();
+    if (o.status === "paid") { busy = false; update(); els.status.textContent = "Payment received. Your ticket is ready below."; showTicket(o); return; }
+    if (o.status === "failed") { busy = false; update(); els.status.textContent = "Payment not completed (" + (o.reason || "cancelled") + "). You can try again."; return; }
+    if (o.status === "underpaid") { busy = false; update(); els.status.textContent = "We received less than the total. WhatsApp 0717 396 561 and we’ll sort it out."; return; }
+  } catch {}
+  setTimeout(() => poll(id, started), 3000);
+}
+els.pay.addEventListener("click", async () => {
+  const p = payProblems(); if (p) { els.err.textContent = p; return; }
+  busy = true; update(); els.err.textContent = "";
+  els.status.textContent = "Sending the M-Pesa prompt to your phone…";
+  try {
+    const r = await fetch("/.netlify/functions/stk", {method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({name: els.name.value.trim(), phone: els.phone.value.trim(), items: qty})});
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || "Could not send the prompt.");
+    els.status.textContent = "Check your phone and enter your M-Pesa PIN to pay " + fmt(j.amount) + ". Waiting for confirmation…";
+    poll(j.id, Date.now());
+  } catch (e) {
+    busy = false; update();
+    els.err.textContent = e.message + " You can also pay manually below.";
+    els.status.textContent = "";
+  }
+});
+els.send.addEventListener("click", () => {
+  const p = manualProblems();
+  if (p) { els.err2.textContent = p; return; }
+  const lines = TYPES.filter(t => qty[t.id] > 0).map(t => `${qty[t.id]} × ${t.name} (${fmt(qty[t.id]*t.price)})`);
+  const msg = ["Kitale Colour Festival – ticket order","","Name: " + els.name.value.trim(),"Phone: " + els.phone.value.trim(),"",...lines,"Total: " + fmt(total()),"","M-Pesa code: " + els.code.value.trim(),"Paid to till: " + TILL].join("\n");
+  window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
+});
+$("copyBtn").addEventListener("click", async e => {
+  try { await navigator.clipboard.writeText(TILL); e.target.textContent = "Copied"; }
+  catch { e.target.textContent = TILL; }
+  setTimeout(() => e.target.textContent = "Copy", 2000);
+});
+update();
+</script>
+</body>
+</html>
