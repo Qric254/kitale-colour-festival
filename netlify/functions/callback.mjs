@@ -1,6 +1,7 @@
 // Safaricom calls this URL with the result of each M-Pesa prompt.
 import { getStore } from "@netlify/blobs";
 import { json } from "../lib/mpesa.mjs";
+import { emailOnce } from "../lib/email.mjs";
 
 export default async (req) => {
   const k = new URL(req.url).searchParams.get("k");
@@ -31,5 +32,6 @@ export default async (req) => {
     order.reason = cb.ResultDesc || "Not completed";
   }
   await orders.setJSON(cb.CheckoutRequestID, order);
+  await emailOnce(orders, cb.CheckoutRequestID, order);
   return json({ ResultCode: 0, ResultDesc: "Accepted" });
 };
