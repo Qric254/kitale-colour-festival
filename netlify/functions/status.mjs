@@ -2,6 +2,7 @@
 // The ticket page polls this until the payment is paid or failed.
 import { getStore } from "@netlify/blobs";
 import { stkQuery, json } from "../lib/mpesa.mjs";
+import { emailOnce } from "../lib/email.mjs";
 
 export default async (req) => {
   const id = new URL(req.url).searchParams.get("id");
@@ -19,6 +20,7 @@ export default async (req) => {
         order.ticket = order.ticket || "KCF-" + id.slice(-8).toUpperCase();
         order.paidAt = Date.now();
         await orders.setJSON(id, order);
+        await emailOnce(orders, id, order);
       } else if (q.ResultCode && q.ResultCode !== "0") {
         order.status = "failed";
         order.reason = q.ResultDesc;
@@ -28,5 +30,6 @@ export default async (req) => {
   }
 
   const { name, items, admits, amount, status, ticket, receipt, reason } = order;
-  return json({ status, name, items, admits, amount, ticket, receipt, reason });
+  const emailed = Boolean(order.emailed);
+  return json({ status, name, items, admits, amount, ticket, receipt, reason, emailed });
 };
