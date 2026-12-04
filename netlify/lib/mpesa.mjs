@@ -8,13 +8,14 @@ export const TICKETS = {
 };
 
 const env = (k) => {
-  const v = process.env[k];
+  // Trim spaces, line breaks and stray quotes that sneak in when keys are pasted.
+  const v = String(process.env[k] || "").trim().replace(/^["']|["']$/g, "").trim();
   if (!v) throw new Error(`Missing environment variable ${k}`);
   return v;
 };
 
 export const BASE = () =>
-  process.env.MPESA_ENV === "sandbox"
+  String(process.env.MPESA_ENV || "").trim().toLowerCase() === "sandbox"
     ? "https://sandbox.safaricom.co.ke"
     : "https://api.safaricom.co.ke";
 
@@ -37,7 +38,10 @@ export async function accessToken() {
   const r = await fetch(`${BASE()}/oauth/v1/generate?grant_type=client_credentials`, {
     headers: { Authorization: `Basic ${auth}` },
   });
-  if (!r.ok) throw new Error(`Token request failed (${r.status})`);
+  if (!r.ok) {
+    const detail = (await r.text().catch(() => "")).slice(0, 300);
+    throw new Error(`Token request failed (${r.status}) ${BASE()} key length ${env("MPESA_CONSUMER_KEY").length}, secret length ${env("MPESA_CONSUMER_SECRET").length}: ${detail}`);
+  }
   const j = await r.json();
   return j.access_token;
 }
