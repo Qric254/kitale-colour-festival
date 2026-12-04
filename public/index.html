@@ -14,7 +14,7 @@
 :root{
   --magenta:#E0147C; --saffron:#FFB300; --teal:#00A3A3; --violet:#6A3BD6; --lime:#5FA82E;
   --bg:#FFFFFF; --surface:#F6F3FB; --ink:#1C1430; --muted:#5D5570; --line:#E3DDEE;
-  --nav:rgba(255,255,255,.88); --wa:#128C4A;
+  --nav:rgba(255,255,255,.88); --wa:#128C4A; --ptg:#2A9A27; --ptg-dark:#373536;
   color-scheme: light;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
@@ -106,7 +106,7 @@ h1{font-weight:800;font-size:clamp(56px,14vw,120px);line-height:.86;letter-spaci
 .step{padding:24px 0;border-bottom:1px solid var(--line)}
 .step:last-child{border-bottom:none}
 .step-num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;font-weight:700;font-size:15px;color:#fff;margin-bottom:8px}
-.s1 .step-num{background:var(--magenta)} .s2 .step-num{background:var(--teal)} .s3 .step-num{background:var(--violet)}
+.s1 .step-num{background:var(--ptg)} .s2 .step-num{background:var(--ptg)} .s3 .step-num{background:var(--ptg)}
 .hint{color:var(--muted);margin:0 0 14px;font-size:15px}
 .ticket{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
 .ticket:last-of-type{border-bottom:none}
@@ -135,7 +135,7 @@ input:focus{outline:none;border-color:var(--violet)}
 .tk-no{font-weight:800;font-size:24px;color:var(--magenta);margin-top:6px}
 .tk-line{color:var(--ink);font-size:16px}
 .dl{text-align:center;text-decoration:none;background:var(--magenta)}
-.pay{background:var(--lime)}
+.pay{background:var(--ptg)}
 .manual{margin-top:24px;background:var(--surface);border-radius:18px;padding:18px 20px}
 .manual label{display:block}
 .after{font-size:15px;color:var(--muted);margin:12px 0 0}
@@ -149,6 +149,20 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-size:22px;line-height:1;color:var(--magenta)}
 details[open] summary::after{content:"–"}
 details p{margin:10px 0 0;color:var(--muted);font-size:16px}
+
+/* PTG sponsor */
+.sponsor{display:inline-flex;align-items:center;gap:12px;margin:22px 0 0;padding:10px 14px;background:#fff;border-radius:14px;box-shadow:0 2px 14px rgba(0,0,0,.08)}
+.sponsor small{font-size:12px;line-height:1.25;color:#373536;font-weight:700;text-transform:uppercase;letter-spacing:.06em;max-width:15ch}
+.ptg-logo{display:block;height:auto}
+.tix-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-bottom:8px}
+.tix-head h2{margin:0}
+.tix-head .ptg-logo{width:150px}
+.powered{font-size:13px;font-weight:700;color:var(--ptg);text-transform:uppercase;letter-spacing:.08em;margin:0 0 4px}
+.tk-brand{display:flex;flex-direction:column;align-items:center;gap:4px;margin-bottom:6px}
+.tk-brand span{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ptg)}
+.tk-brand .ptg-logo{width:130px}
+.foot-sponsor{display:flex;align-items:center;gap:12px;margin:18px 0 0;flex-wrap:wrap}
+.foot-sponsor .ptg-logo{width:120px}
 
 footer{border-top:2px solid var(--line);padding:36px 0 44px;font-size:15px;color:var(--muted)}
 footer .big{font-family:"Bricolage Grotesque","Arial Black",sans-serif;font-weight:800;font-size:26px;color:var(--ink);margin:0 0 8px}
@@ -177,6 +191,10 @@ footer a{color:var(--ink);font-weight:700}
     <h1>Kitale Colour Festival</h1>
     <p class="when">Sunday 20th December 2026 · 10am–8pm</p>
     <p class="where">Ndura Complex, Kitale</p>
+    <div class="sponsor">
+      <small>Official sponsor &amp; transport partner</small>
+      <img class="ptg-logo" src="/ptg-logo.png" width="130" height="53" alt="PTG – Get It Done">
+    </div>
     <div class="hero-ctas">
       <a class="btn btn-main" href="#tickets">Get tickets from KES 250</a>
       <a class="btn btn-ghost" href="#whats-on">See what’s on</a>
@@ -233,8 +251,14 @@ footer a{color:var(--ink);font-weight:700}
 
 <section id="tickets">
   <div class="wrap">
-    <h2>Tickets</h2>
-    <p class="lead">Gate tickets are KES 400 on the day. Buy now and pay less. Children below 6 years enter free.</p>
+    <div class="tix-head">
+      <div>
+        <p class="powered">PTG Ticketing</p>
+        <h2>Tickets</h2>
+      </div>
+      <img class="ptg-logo" src="/ptg-logo.png" width="150" height="61" alt="PTG – Get It Done">
+    </div>
+    <p class="lead">Official tickets, powered by PTG, our official sponsor &amp; transport partner. Gate tickets are KES 400 on the day, so buy now and pay less. Children below 6 years enter free.</p>
     <div class="tix">
       <div class="step s1">
         <span class="step-num" aria-hidden="true">1</span>
@@ -261,6 +285,7 @@ footer a{color:var(--ink);font-weight:700}
         <h3>Get your ticket</h3>
         <div id="ticketWait" class="hint">Your QR ticket appears here as soon as M-Pesa confirms your payment, and we email a copy to you.</div>
         <div id="ticketBox" class="ticketbox" hidden>
+          <div class="tk-brand"><span>PTG Ticketing</span><img class="ptg-logo" src="/ptg-logo.png" width="130" height="53" alt="PTG – Get It Done"></div>
           <img id="qr" alt="Your ticket QR code" width="220" height="220">
           <div class="tk-no" id="tkNo"></div>
           <div class="tk-line" id="tkName"></div>
@@ -301,6 +326,7 @@ footer a{color:var(--ink);font-weight:700}
     <div class="info-cols">
       <div><h3>Venue</h3><p>Ndura Complex, Kitale. Gates open at 10am and close at 8pm.</p></div>
       <div><h3>What to wear</h3><p>White clothes show the colour best. Bring sunglasses, and wear shoes and clothes you don’t mind getting colourful.</p></div>
+      <div><h3>Getting there</h3><p>Ride with PTG, our official transport partner. Book at <a href="https://ptgtravels.com">ptgtravels.com</a> or call <a href="tel:0709801000">0709 801 000</a>.</p></div>
       <div><h3>Safe colours</h3><p>We use skin-safe, cornstarch-based colour powder. Keep it away from your eyes and mouth.</p></div>
     </div>
     <details><summary>Do kids need tickets?</summary><p>Children below 6 years enter free. Older children need a ticket. Kids stay with a parent or guardian and have their own area away from the bar.</p></details>
@@ -317,6 +343,7 @@ footer a{color:var(--ink);font-weight:700}
     <p class="big">See you in colour.</p>
     <p>Questions? WhatsApp <a href="https://wa.me/254717396561">0717 396 561</a> or call <a href="tel:0708345938">0708 345 938</a>.</p>
     <p>Presented by Bass House Ent & PM Audio Events.</p>
+    <div class="foot-sponsor"><span>Official sponsor &amp; transport partner</span><img class="ptg-logo" src="/ptg-logo.png" width="120" height="49" alt="PTG – Get It Done"></div>
   </div>
 </footer>
 
@@ -419,6 +446,16 @@ function drawTicket(qrUrl, o){
   x.fillStyle = "#fff"; x.font = "800 56px system-ui, sans-serif"; x.fillText("Kitale Colour", 50, 110); x.fillText("Festival", 50, 175);
   x.font = "500 26px system-ui, sans-serif"; x.fillText("Sun 20 Dec 2026 · 10am–8pm · Ndura Complex", 50, 225);
   x.fillStyle = "#fff"; x.beginPath(); x.roundRect(50, 270, 620, 660, 24); x.fill();
+  // PTG Ticketing badge, top right
+  x.fillStyle = "#fff"; x.beginPath(); x.roundRect(470, 40, 210, 120, 16); x.fill();
+  x.fillStyle = "#2A9A27"; x.font = "800 16px system-ui, sans-serif"; x.textAlign = "center"; x.fillText("PTG TICKETING", 575, 68);
+  const logo = new Image();
+  logo.onload = () => { x.drawImage(logo, 490, 80, 170, 69); finish(); };
+  logo.onerror = finish;
+  logo.src = "/ptg-logo.png";
+  let parts = 0;
+  function finish(){ if (++parts === 2) { $("dl").href = c.toDataURL("image/png"); $("dl").download = o.ticket + ".png"; } }
+  x.textAlign = "start";
   const img = new Image();
   img.onload = () => {
     x.drawImage(img, 210, 300, 300, 300);
@@ -426,8 +463,9 @@ function drawTicket(qrUrl, o){
     x.fillStyle = "#1C1430"; x.font = "700 32px system-ui, sans-serif"; x.fillText(o.name, 360, 715);
     x.font = "500 26px system-ui, sans-serif"; x.fillText($("tkItems").textContent, 360, 765);
     x.fillStyle = "#00A3A3"; x.font = "800 34px system-ui, sans-serif"; x.fillText("ADMITS " + o.admits, 360, 820);
-    x.fillStyle = "#5D5570"; x.font = "500 22px system-ui, sans-serif"; x.fillText("M-Pesa " + (o.receipt || "") + " · One scan per ticket", 360, 880);
-    $("dl").href = c.toDataURL("image/png"); $("dl").download = o.ticket + ".png";
+    x.fillStyle = "#5D5570"; x.font = "500 22px system-ui, sans-serif"; x.fillText("M-Pesa " + (o.receipt || "") + " · One scan per ticket", 360, 875);
+    x.fillStyle = "#2A9A27"; x.font = "700 20px system-ui, sans-serif"; x.fillText("PTG Ticketing · Official sponsor & transport partner", 360, 912);
+    finish();
   };
   img.src = qrUrl;
 }
