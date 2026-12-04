@@ -5,6 +5,7 @@
 import nodemailer from "nodemailer";
 import QRCode from "qrcode";
 import { TICKETS } from "./mpesa.mjs";
+import { PTG_LOGO_B64 } from "./ptglogo.mjs";
 
 export const validEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(e || "").trim());
 
@@ -28,6 +29,11 @@ export async function sendTicketEmail(order, orderId) {
 <div style="font-size:28px;font-weight:800;line-height:1.1">Kitale Colour Festival</div>
 <div style="font-size:15px;margin-top:6px">#KutelezaEdition · Sun 20 Dec 2026 · 10am–8pm · Ndura Complex, Kitale</div>
 </td></tr>
+<tr><td align="center" style="padding:18px 28px 0">
+<div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#5D5570;font-weight:700">PTG Ticketing</div>
+<img src="cid:ptglogo" width="180" height="73" alt="PTG – Get It Done" style="display:block;margin:8px auto 0">
+<div style="font-size:12px;color:#5D5570;margin-top:6px">Official sponsor &amp; transport partner</div>
+</td></tr>
 <tr><td align="center" style="padding:26px 28px 8px">
 <div style="font-size:16px">Hi ${esc(order.name)}, your payment is confirmed. This is your ticket.</div>
 <img src="cid:ticketqr" width="220" height="220" alt="Ticket QR code" style="display:block;margin:20px auto 10px">
@@ -40,9 +46,10 @@ export async function sendTicketEmail(order, orderId) {
 <tr><td style="padding:18px 28px 26px;font-size:14px;line-height:1.5">
 <p style="margin:0 0 10px">Show this QR code at the gate, on your phone or printed. Kids under 6 enter free.</p>
 <p style="margin:0 0 10px"><a href="${esc(link)}" style="color:#E0147C;font-weight:700">Open your ticket online</a> to download it as an image.</p>
-<p style="margin:0;color:#5D5570">Questions? WhatsApp 0717 396 561.</p>
+<p style="margin:0 0 10px;color:#5D5570">Questions? WhatsApp 0717 396 561.</p>
+<p style="margin:0;color:#5D5570">Getting there? Ride with PTG: ptgtravels.com · 0709 801 000.</p>
 </td></tr></table>
-<div style="font-size:12px;color:#8a8299;margin-top:14px">Bass House Ent &amp; PM Audio Events</div>
+<div style="font-size:12px;color:#8a8299;margin-top:14px">PTG Ticketing · Bass House Ent &amp; PM Audio Events</div>
 </td></tr></table></body></html>`;
 
   const text = [
@@ -57,6 +64,8 @@ export async function sendTicketEmail(order, orderId) {
     `Show the attached QR code at the gate. Kids under 6 enter free.`,
     `Your ticket online: ${link}`,
     `Questions? WhatsApp 0717 396 561.`,
+    ``,
+    `PTG Ticketing · PTG is our official sponsor & transport partner (ptgtravels.com · 0709 801 000).`,
   ].join("\n");
 
   const transport = nodemailer.createTransport({
@@ -64,13 +73,14 @@ export async function sendTicketEmail(order, orderId) {
     auth: { user: process.env.GMAIL_USER, pass: process.env.GMAIL_APP_PASSWORD },
   });
   await transport.sendMail({
-    from: `"Kitale Colour Festival" <${process.env.GMAIL_USER}>`,
+    from: `"PTG Ticketing · Kitale Colour Fest" <${process.env.GMAIL_USER}>`,
     to: order.email,
-    subject: `Your ticket ${order.ticket} · Kitale Colour Festival`,
+    subject: `Your PTG ticket ${order.ticket} · Kitale Colour Festival`,
     text,
     html,
     attachments: [
       { filename: `${order.ticket}-qr.png`, content: png, cid: "ticketqr" },
+      { filename: "ptg-logo.png", content: Buffer.from(PTG_LOGO_B64, "base64"), cid: "ptglogo" },
     ],
   });
   return true;
