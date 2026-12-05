@@ -5,6 +5,7 @@ export const TICKETS = {
   early:  { name: "Early bird", price: 250,  admits: 1 },
   couple: { name: "Couple",     price: 500,  admits: 2 },
   group:  { name: "Group of 5", price: 1400, admits: 5 },
+  vvip:   { name: "VVIP",       price: 1000, admits: 1 },
 };
 
 const env = (k) => {
