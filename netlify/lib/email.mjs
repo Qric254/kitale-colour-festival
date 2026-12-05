@@ -70,7 +70,8 @@ export async function sendTicketEmail(order, orderId) {
 
   const transport = nodemailer.createTransport({
     service: "gmail",
-    auth: { user: process.env.GMAIL_USER, pass: process.env.GMAIL_APP_PASSWORD },
+    // App passwords are shown with spaces; Gmail wants the 16 letters only.
+    auth: { user: String(process.env.GMAIL_USER).trim(), pass: String(process.env.GMAIL_APP_PASSWORD).replace(/\s+/g, "") },
   });
   await transport.sendMail({
     from: `"PTG Ticketing · Kitale Colour Fest" <${process.env.GMAIL_USER}>`,
