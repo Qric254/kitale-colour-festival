@@ -354,9 +354,10 @@ const TILL = "1481732";
 const TYPES = [
   {id:"early", name:"Early bird", note:"1 person", price:250},
   {id:"couple", name:"Couple", note:"2 people", price:500},
-  {id:"group", name:"Group of 5", note:"5 people", price:1400}
+  {id:"group", name:"Group of 5", note:"5 people", price:1400},
+  {id:"vvip", name:"VVIP", note:"1 person", price:1000}
 ];
-const qty = {early:0, couple:0, group:0};
+const qty = {early:0, couple:0, group:0, vvip:0};
 const fmt = n => "KES " + n.toLocaleString("en-KE");
 
 // Countdown to 20 Dec 2026, 10:00 East Africa Time (UTC+3)
@@ -423,7 +424,7 @@ function update(){
 });
 els.code.addEventListener("input", () => { els.code.value = els.code.value.toUpperCase().replace(/[^A-Z0-9]/g,""); els.err2.textContent = ""; update(); });
 
-const NAMES = {early:"Early bird", couple:"Couple", group:"Group of 5"};
+const NAMES = {early:"Early bird", couple:"Couple", group:"Group of 5", vvip:"VVIP"};
 function showTicket(o){
   const data = ["KCF", o.ticket, o.name, o.admits, o.receipt || ""].join("|");
   const q = qrcode(0, "M"); q.addData(data); q.make();
