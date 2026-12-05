@@ -16,7 +16,8 @@ const kes = (n) => "KES " + Number(n).toLocaleString("en-KE");
 export const qrData = (o) => ["KCF", o.ticket, o.name, o.admits, o.receipt || ""].join("|");
 
 export async function sendTicketEmail(order, orderId) {
-  if (!order.email || !process.env.GMAIL_USER || !process.env.GMAIL_APP_PASSWORD) return false;
+  if (!order.email) return false;
+  if (!process.env.GMAIL_USER || !process.env.GMAIL_APP_PASSWORD) throw new Error("GMAIL_USER or GMAIL_APP_PASSWORD is not set for Functions");
 
   const png = await QRCode.toBuffer(qrData(order), { width: 440, margin: 2, errorCorrectionLevel: "M" });
   const items = Object.entries(order.items || {}).map(([id, q]) => `${q} × ${TICKETS[id]?.name || id}`).join(", ");
@@ -88,14 +89,18 @@ export async function sendTicketEmail(order, orderId) {
 }
 
 // Sends the email once per order and records the result on the order.
+// Returns "" on success, or the error text.
 export async function emailOnce(orders, id, order) {
-  if (order.status !== "paid" || order.emailed || !order.email) return;
+  if (order.status !== "paid" || order.emailed || !order.email) return "";
   try {
     if (await sendTicketEmail(order, id)) {
       order.emailed = Date.now();
       await orders.setJSON(id, order);
     }
+    return "";
   } catch (e) {
-    console.error("Ticket email failed", e?.message || e);
+    const msg = String(e?.message || e);
+    console.error("Ticket email failed", msg);
+    return msg;
   }
 }
