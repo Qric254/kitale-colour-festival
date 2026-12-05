@@ -16,8 +16,10 @@ export default async (req) => {
     for (const b of blobs) {
       const o = await orders.get(b.key, { type: "json" });
       if (!o || o.status !== "paid" || o.emailed || !o.email) continue;
-      await emailOnce(orders, b.key, o);
-      results.push({ ticket: o.ticket, email: o.email, sent: Boolean(o.emailed) });
+      const error = await emailOnce(orders, b.key, o);
+      const u = String(process.env.GMAIL_USER || "");
+      results.push({ ticket: o.ticket, email: o.email, sent: Boolean(o.emailed), error: error || undefined,
+        from: u.replace(/^(.{3}).*(@.*)$/, "$1***$2"), passwordLength: String(process.env.GMAIL_APP_PASSWORD || "").replace(/\s+/g, "").length });
     }
     return new Response(JSON.stringify({ checked: results.length, results }, null, 2), { headers: { "Content-Type": "application/json" } });
   }
