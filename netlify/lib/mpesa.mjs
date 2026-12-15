@@ -2,10 +2,11 @@
 // All secrets come from Netlify environment variables. Nothing secret is in this file.
 
 export const TICKETS = {
-  early:  { name: "Early bird", price: 250,  admits: 1 },
-  couple: { name: "Couple",     price: 500,  admits: 2 },
-  group:  { name: "Group of 5", price: 1400, admits: 5 },
-  vvip:   { name: "VVIP",       price: 1000, admits: 1 },
+  early:   { name: "Single",      price: 350,  admits: 1 },
+  couple:  { name: "Duo / Couple", price: 650,  admits: 2 },
+  group:   { name: "Squad of 5",  price: 1600, admits: 5 },
+  group10: { name: "Group of 10", price: 3300, admits: 10 },
+  vvip:    { name: "VIP",         price: 1000, admits: 1 },
 };
 
 const env = (k) => {
