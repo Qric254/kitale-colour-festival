@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kitale Colour Festival – Sun 20 Dec 2026, Ndura Complex</title>
-<meta name="description" content="Kitale Colour Festival: Sunday 20th December 2026, 10am–8pm at Ndura Complex, Kitale. Top DJs, artists, colour throws, food, thrift and a kids area. Early bird KES 250.">
+<meta name="description" content="Kitale Colour Festival: Sunday 20th December 2026, 10am–8pm at Ndura Complex, Kitale. Top DJs, artists, colour throws, food, thrift and a kids area. Tickets from KES 350.">
 <meta property="og:title" content="Kitale Colour Festival – Sun 20 Dec">
-<meta property="og:description" content="Top DJs, artists and colour at Ndura Complex, Kitale. Early bird KES 250.">
+<meta property="og:description" content="Top DJs, artists and colour at Ndura Complex, Kitale. Tickets from KES 350.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
@@ -91,6 +91,10 @@ h1{font-weight:800;font-size:clamp(56px,14vw,120px);line-height:.86;letter-spaci
 .act::after{content:"?";position:absolute;top:6px;right:14px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:64px;opacity:.35}
 .act b{font-family:"Bricolage Grotesque","Arial Black",sans-serif;font-size:20px;line-height:1.1}
 .act small{font-size:13px;opacity:.9}
+.act.photo{background-size:cover;background-position:center top}
+.act.photo::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75),rgba(0,0,0,0) 55%)}
+.act.photo::after{content:none}
+.act.photo small,.act.photo b{position:relative;z-index:1}
 .note{margin:18px 0 0;color:var(--muted);font-size:15px}
 
 /* Schedule */
@@ -196,7 +200,7 @@ footer a{color:var(--ink);font-weight:700}
       <img class="ptg-logo" src="/ptg-logo.png" width="130" height="53" alt="PTG – Get It Done">
     </div>
     <div class="hero-ctas">
-      <a class="btn btn-main" href="#tickets">Get tickets from KES 250</a>
+      <a class="btn btn-main" href="#tickets">Get tickets from KES 350</a>
       <a class="btn btn-ghost" href="#whats-on">See what’s on</a>
     </div>
     <div class="countdown" id="countdown" aria-label="Countdown to the festival">
@@ -229,8 +233,8 @@ footer a{color:var(--ink);font-weight:700}
     <p class="lead">Names drop one by one. Check back, or watch our WhatsApp Status.</p>
     <div class="lineup">
       <div class="act" style="background:var(--magenta)"><small>Headliner</small><b>Revealing soon</b></div>
-      <div class="act" style="background:var(--teal)"><small>Artist</small><b>Revealing soon</b></div>
-      <div class="act" style="background:var(--violet)"><small>DJ</small><b>Revealing soon</b></div>
+      <div class="act photo" style="background-image:url(tekilar.jpg)" role="img" aria-label="Tekilar"><small>Live performance</small><b>Tekilar</b></div>
+      <div class="act photo" style="background-image:url(rayyiz.jpg)" role="img" aria-label="DJ Rayyiz"><small>DJ</small><b>DJ Rayyiz</b></div>
       <div class="act" style="background:#C98A00"><small>DJ</small><b>Revealing soon</b></div>
     </div>
   </div>
@@ -258,7 +262,7 @@ footer a{color:var(--ink);font-weight:700}
       </div>
       <img class="ptg-logo" src="/ptg-logo.png" width="150" height="61" alt="PTG – Get It Done">
     </div>
-    <p class="lead">Official tickets, powered by PTG, our official sponsor &amp; transport partner. Gate tickets are KES 400 on the day, so buy now and pay less. Children below 6 years enter free.</p>
+    <p class="lead">Official tickets, powered by PTG, our official sponsor &amp; transport partner. Gate tickets are KES 500 on the day, so buy now and pay less. Children below 6 years enter free.</p>
     <div class="tix">
       <div class="step s1">
         <span class="step-num" aria-hidden="true">1</span>
@@ -331,7 +335,7 @@ footer a{color:var(--ink);font-weight:700}
     </div>
     <details><summary>Do kids need tickets?</summary><p>Children below 6 years enter free. Older children need a ticket. Kids stay with a parent or guardian and have their own area away from the bar.</p></details>
     <details><summary>How do I get my ticket after paying?</summary><p>Pay with the M-Pesa prompt in the Tickets section and your QR ticket appears right away. Download or screenshot it and show it at the gate.</p></details>
-    <details><summary>Can I buy tickets at the gate?</summary><p>Yes, at KES 400. Buying early saves you money.</p></details>
+    <details><summary>Can I buy tickets at the gate?</summary><p>Yes, at KES 500. Buying early saves you money.</p></details>
     <details><summary>Is the colour included?</summary><p>Colour packs will be available at the venue, and the hourly throws are open to everyone.</p></details>
     <details><summary>Will there be alcohol?</summary><p>Yes, at the bar for guests aged 18 and over. Bring your ID.</p></details>
   </div>
@@ -352,12 +356,13 @@ footer a{color:var(--ink);font-weight:700}
 const WHATSAPP = "254717396561";
 const TILL = "1481732";
 const TYPES = [
-  {id:"early", name:"Early bird", note:"1 person", price:250},
-  {id:"couple", name:"Couple", note:"2 people", price:500},
-  {id:"group", name:"Group of 5", note:"5 people", price:1400},
-  {id:"vvip", name:"VVIP", note:"1 person", price:1000}
+  {id:"early", name:"Single", note:"1 person", price:350},
+  {id:"couple", name:"Duo / Couple", note:"2 people", price:650},
+  {id:"group", name:"Squad of 5", note:"5 people", price:1600},
+  {id:"group10", name:"Group of 10", note:"10 people", price:3300},
+  {id:"vvip", name:"VIP", note:"1 person", price:1000}
 ];
-const qty = {early:0, couple:0, group:0, vvip:0};
+const qty = {early:0, couple:0, group:0, group10:0, vvip:0};
 const fmt = n => "KES " + n.toLocaleString("en-KE");
 
 // Countdown to 20 Dec 2026, 10:00 East Africa Time (UTC+3)
@@ -424,7 +429,7 @@ function update(){
 });
 els.code.addEventListener("input", () => { els.code.value = els.code.value.toUpperCase().replace(/[^A-Z0-9]/g,""); els.err2.textContent = ""; update(); });
 
-const NAMES = {early:"Early bird", couple:"Couple", group:"Group of 5", vvip:"VVIP"};
+const NAMES = {early:"Single", couple:"Duo / Couple", group:"Squad of 5", group10:"Group of 10", vvip:"VIP"};
 function showTicket(o){
   const data = ["KCF", o.ticket, o.name, o.admits, o.receipt || ""].join("|");
   const q = qrcode(0, "M"); q.addData(data); q.make();

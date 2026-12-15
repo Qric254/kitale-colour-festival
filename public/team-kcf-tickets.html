@@ -72,10 +72,12 @@ td button{background:none;border:none;color:var(--magenta);font:inherit;font-wei
     <div class="row">
       <div><label for="type">Ticket type</label>
         <select id="type">
-          <option value="Early bird|1|250">Early bird · KES 250 · 1 person</option>
-          <option value="Couple|2|500">Couple · KES 500 · 2 people</option>
-          <option value="Group of 5|5|1400">Group of 5 · KES 1,400 · 5 people</option>
-          <option value="Gate|1|400">Gate · KES 400 · 1 person</option>
+          <option value="Single|1|350">Single · KES 350 · 1 person</option>
+          <option value="Duo / Couple|2|650">Duo / Couple · KES 650 · 2 people</option>
+          <option value="Squad of 5|5|1600">Squad of 5 · KES 1,600 · 5 people</option>
+          <option value="Group of 10|10|3300">Group of 10 · KES 3,300 · 10 people</option>
+          <option value="VIP|1|1000">VIP · KES 1,000 · 1 person</option>
+          <option value="Gate|1|500">Gate · KES 500 · 1 person</option>
         </select>
       </div>
       <div><label for="qty">Quantity</label><input id="qty" type="number" min="1" max="20" value="1" inputmode="numeric"></div>
@@ -84,7 +86,7 @@ td button{background:none;border:none;color:var(--magenta);font:inherit;font-wei
       <div><label for="code">M-Pesa code</label><input id="code" autocomplete="off" autocapitalize="characters" maxlength="10" placeholder="e.g. TLK3AB9XYZ"></div>
       <div><label for="tno">Ticket number</label><input id="tno" autocomplete="off"></div>
     </div>
-    <div class="admits" id="admits">Admits 1 · KES 250</div>
+    <div class="admits" id="admits">Admits 1 · KES 350</div>
     <p class="warn" id="warn" role="alert"></p>
     <button class="btn btn-main" id="make" type="button">Make ticket</button>
   </section>
