@@ -120,6 +120,8 @@ h1{font-weight:800;font-size:clamp(56px,14vw,120px);line-height:.86;letter-spaci
 .ticket:last-of-type{border-bottom:none}
 .t-name{font-weight:700}
 .t-price{color:var(--muted);font-size:15px}
+.flash-tag{background:#E6007E;color:#fff;font-weight:800;font-size:11px;padding:2px 7px;border-radius:999px;letter-spacing:.04em}
+#flashBanner{background:#E6007E;color:#fff;font-weight:700;text-align:center;padding:10px 14px;border-radius:12px;margin:0 0 14px}
 .stepper{display:flex;align-items:center;gap:4px}
 .stepper button{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
 .stepper button:disabled{opacity:.35;cursor:default}
@@ -204,7 +206,7 @@ footer a{color:var(--ink);font-weight:700}
       <img class="ptg-logo" src="/ptg-logo.png" width="130" height="53" alt="PTG – Get It Done">
     </div>
     <div class="hero-ctas">
-      <a class="btn btn-main" href="#tickets">Get tickets from KES 350</a>
+      <a class="btn btn-main" id="heroBuy" href="#tickets">Get tickets from KES 350</a>
       <a class="btn btn-ghost" href="#whats-on">See what’s on</a>
     </div>
     <div class="countdown" id="countdown" aria-label="Countdown to the festival">
@@ -274,6 +276,7 @@ footer a{color:var(--ink);font-weight:700}
       <div class="step s1">
         <span class="step-num" aria-hidden="true">1</span>
         <h3>Pick your tickets</h3>
+        <div id="flashBanner" hidden>⚡ Flash sale: Single tickets KES 300 until 1am tonight</div>
         <div id="ticketList"></div>
         <div class="total"><span>Total to pay</span><strong id="total">KES 0</strong></div>
       </div>
@@ -369,6 +372,10 @@ const TYPES = [
   {id:"group10", name:"Group of 10", note:"10 people", price:3300},
   {id:"vvip", name:"VIP", note:"1 person", price:1000}
 ];
+// Flash sale: Single at 300, 12pm Fri 18 Dec to 1am Sat 19 Dec (EAT). The server charges the same.
+const FLASH = {start: Date.parse("2026-12-18T12:00:00+03:00"), end: Date.parse("2026-12-19T01:00:00+03:00"), prices: {early:300}};
+const flashOn = () => Date.now() >= FLASH.start && Date.now() < FLASH.end;
+const priceOf = t => flashOn() && FLASH.prices[t.id] != null ? FLASH.prices[t.id] : t.price;
 const qty = {early:0, couple:0, group:0, group10:0, vvip:0};
 const fmt = n => "KES " + n.toLocaleString("en-KE");
 
@@ -392,7 +399,7 @@ TYPES.forEach(t => {
   row.innerHTML = `<div><div class="t-name"></div><div class="t-price"></div></div>
     <div class="stepper"><button type="button" data-d="-1">−</button><span class="qty">0</span><button type="button" data-d="1">+</button></div>`;
   row.querySelector(".t-name").textContent = t.name;
-  row.querySelector(".t-price").textContent = fmt(t.price) + " · " + t.note;
+  t.row = row;
   const [minus, plus] = row.querySelectorAll("button");
   minus.setAttribute("aria-label", "Remove one " + t.name);
   plus.setAttribute("aria-label", "Add one " + t.name);
@@ -406,7 +413,26 @@ TYPES.forEach(t => {
   list.appendChild(row);
 });
 
-const total = () => TYPES.reduce((s,t) => s + qty[t.id]*t.price, 0);
+function renderPrices(){
+  const on = flashOn();
+  TYPES.forEach(t => {
+    const el = t.row.querySelector(".t-price"), p = priceOf(t);
+    el.innerHTML = "";
+    if (p !== t.price){
+      const old = document.createElement("s"); old.textContent = fmt(t.price); old.style.opacity = ".6";
+      const tag = document.createElement("span"); tag.className = "flash-tag"; tag.textContent = "FLASH SALE";
+      el.append(tag, " ", fmt(p) + " ", old, " · " + t.note);
+    } else el.textContent = fmt(p) + " · " + t.note;
+  });
+  const b = document.getElementById("flashBanner");
+  if (b) b.hidden = !on;
+  const h = document.getElementById("heroBuy");
+  if (h) h.textContent = on ? "⚡ Flash sale: tickets from KES 300" : "Get tickets from KES 350";
+}
+renderPrices();
+setInterval(() => { renderPrices(); if (typeof update === "function") update(); }, 30000);
+
+const total = () => TYPES.reduce((s,t) => s + qty[t.id]*priceOf(t), 0);
 const $ = id => document.getElementById(id);
 const els = {name:$("name"), phone:$("phone"), email:$("email"), code:$("code"), err:$("err"), err2:$("err2"), send:$("send"), pay:$("pay"), status:$("payStatus")};
 const validEmail = () => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(els.email.value.trim());
@@ -517,7 +543,7 @@ els.pay.addEventListener("click", async () => {
 els.send.addEventListener("click", () => {
   const p = manualProblems();
   if (p) { els.err2.textContent = p; return; }
-  const lines = TYPES.filter(t => qty[t.id] > 0).map(t => `${qty[t.id]} × ${t.name} (${fmt(qty[t.id]*t.price)})`);
+  const lines = TYPES.filter(t => qty[t.id] > 0).map(t => `${qty[t.id]} × ${t.name} (${fmt(qty[t.id]*priceOf(t))})`);
   const msg = ["Kitale Colour Festival – ticket order","","Name: " + els.name.value.trim(),"Phone: " + els.phone.value.trim(),"Email: " + els.email.value.trim(),"",...lines,"Total: " + fmt(total()),"","M-Pesa code: " + els.code.value.trim(),"Paid to till: " + TILL].join("\n");
   window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
 });
