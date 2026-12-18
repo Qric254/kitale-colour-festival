@@ -95,6 +95,9 @@ h1{font-weight:800;font-size:clamp(56px,14vw,120px);line-height:.86;letter-spaci
 .act.photo::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75),rgba(0,0,0,0) 55%)}
 .act.photo::after{content:none}
 .act.photo small,.act.photo b{position:relative;z-index:1}
+.headliner{aspect-ratio:auto;height:380px;margin-bottom:14px;background-position:center 20%}
+.headliner b{font-size:40px}
+.headliner small{font-size:15px;font-weight:700;color:#FFE14D}
 .note{margin:18px 0 0;color:var(--muted);font-size:15px}
 
 /* Schedule */
@@ -230,12 +233,15 @@ footer a{color:var(--ink);font-weight:700}
 <section id="lineup">
   <div class="wrap">
     <h2>Lineup</h2>
-    <p class="lead">Names drop one by one. Check back, or watch our WhatsApp Status.</p>
+    <p class="lead">The full lineup is here. See you at Ndura Complex this Sunday!</p>
+    <div class="headliner act photo" style="background-image:url(fathermoh.jpg)" role="img" aria-label="Fathermoh"><small>Headliner · Live performance</small><b>Fathermoh</b></div>
     <div class="lineup">
-      <div class="act" style="background:var(--magenta)"><small>Headliner</small><b>Revealing soon</b></div>
       <div class="act photo" style="background-image:url(tekilar.jpg)" role="img" aria-label="Tekilar"><small>Live performance</small><b>Tekilar</b></div>
+      <div class="act photo" style="background-image:url(nijjoh.jpg)" role="img" aria-label="Nijjoh Realest"><small>Live performance</small><b>Nijjoh Realest</b></div>
+      <div class="act photo" style="background-image:url(alveen.jpg)" role="img" aria-label="DJ Alveen"><small>DJ</small><b>DJ Alveen</b></div>
       <div class="act photo" style="background-image:url(rayyiz.jpg)" role="img" aria-label="DJ Rayyiz"><small>DJ</small><b>DJ Rayyiz</b></div>
-      <div class="act" style="background:#C98A00"><small>DJ</small><b>Revealing soon</b></div>
+      <div class="act photo" style="background-image:url(deno.jpg)" role="img" aria-label="MC Denno"><small>MC</small><b>MC Denno</b></div>
+      <div class="act photo" style="background-image:url(shawn.jpg)" role="img" aria-label="MC Shawn Don"><small>MC</small><b>MC Shawn Don</b></div>
     </div>
   </div>
 </section>
