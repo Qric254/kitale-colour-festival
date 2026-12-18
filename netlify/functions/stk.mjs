@@ -1,7 +1,7 @@
 // POST /.netlify/functions/stk  { name, phone, items: {early, couple, group} }
 // Works out the price on the server, sends the M-Pesa prompt, saves the order as pending.
 import { getStore } from "@netlify/blobs";
-import { TICKETS, normalisePhone, stkPush, json } from "../lib/mpesa.mjs";
+import { TICKETS, priceOf, normalisePhone, stkPush, json } from "../lib/mpesa.mjs";
 import { validEmail } from "../lib/email.mjs";
 
 export default async (req) => {
@@ -20,7 +20,7 @@ export default async (req) => {
   let amount = 0, admits = 0;
   for (const [id, t] of Object.entries(TICKETS)) {
     const q = Math.max(0, Math.min(20, parseInt(input.items?.[id], 10) || 0));
-    if (q) { items[id] = q; amount += q * t.price; admits += q * t.admits; }
+    if (q) { items[id] = q; amount += q * priceOf(id); admits += q * t.admits; }
   }
   if (!amount) return json({ error: "Add at least one ticket." }, 400);
 
