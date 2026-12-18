@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>KCF Gate Scanner</title>
+<style>
+:root{--magenta:#E0147C;--ink:#F4F0FA;--muted:#B4AACB;--bg:#140E22;--surface:#201833;--line:#342A4C;--ok:#12A150;--bad:#D92D20;--warn:#F5A524;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px}
+.wrap{max-width:520px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:22px;margin:4px 0 12px}h1 span{color:var(--magenta)}
+label{display:block;font-size:14px;color:var(--muted);margin:10px 0 4px}
+input{width:100%;font-size:18px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+button{font-size:18px;font-weight:700;padding:14px;border-radius:12px;border:0;background:var(--magenta);color:#fff;width:100%;margin-top:12px;cursor:pointer}
+button.sec{background:var(--surface);border:1px solid var(--line)}
+.stats{display:flex;gap:10px;margin:8px 0 12px}
+.stat{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:26px}.stat small{color:var(--muted)}
+.cam{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:1}
+video{width:100%;height:100%;object-fit:cover;display:block}
+.frame{position:absolute;inset:18%;border:4px solid rgba(255,255,255,.8);border-radius:16px}
+#result{margin-top:12px;border-radius:16px;padding:18px;text-align:center;display:none}
+#result .big{font-size:34px;font-weight:800;line-height:1.1}
+#result .who{font-size:20px;margin-top:6px}
+#result .det{font-size:15px;opacity:.9;margin-top:4px}
+.admit{background:var(--ok)}.used{background:var(--bad)}.invalid{background:var(--warn);color:#1C1430}
+.hint{color:var(--muted);font-size:14px;margin-top:10px}
+#login,#scanner{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>KCF <span>Gate Scanner</span></h1>
+
+  <div id="login">
+    <label for="pw">Gate password</label>
+    <input id="pw" type="password" autocomplete="current-password">
+    <label for="gate">This gate (optional)</label>
+    <input id="gate" placeholder="e.g. Gate 1">
+    <button id="go">Start scanning</button>
+    <div class="hint" id="loginMsg"></div>
+  </div>
+
+  <div id="scanner">
+    <div class="stats">
+      <div class="stat"><b id="sT">0</b><small>tickets in</small></div>
+      <div class="stat"><b id="sP">0</b><small>people in</small></div>
+    </div>
+    <div class="cam"><video id="v" playsinline muted></video><div class="frame"></div></div>
+    <div id="result"><div class="big" id="rBig"></div><div class="who" id="rWho"></div><div class="det" id="rDet"></div></div>
+    <label for="manual">No camera? Type the M-Pesa code or ticket number</label>
+    <input id="manual" autocomplete="off" placeholder="e.g. ULH1234567 or KCF-ULH1234567">
+    <button class="sec" id="mBtn">Check</button>
+    <button class="sec" id="logout">Log out</button>
+    <div class="hint">Scan one ticket at a time. Green = let them in (number of people shown). Red = already used.</div>
+  </div>
+</div>
+<canvas id="c" hidden></canvas>
+<script src="/jsqr.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+let KEY = "", GATE = "", busy = false, last = "", lastAt = 0;
+try { KEY = sessionStorage.getItem("kcfGateKey") || ""; GATE = localStorage.getItem("kcfGate") || ""; } catch {}
+
+async function api(body){
+  const r = await fetch("/.netlify/functions/checkin", {method:"POST", headers:{"content-type":"application/json"}, body: JSON.stringify({key: KEY, gate: GATE, ...body})});
+  const d = await r.json().catch(() => ({}));
+  if (r.status === 403) throw new Error("Wrong gate password");
+  return d;
+}
+const time = iso => new Date(iso).toLocaleTimeString("en-KE", {hour:"2-digit", minute:"2-digit"});
+
+function show(d){
+  const box = $("result"); box.style.display = "block";
+  box.className = d.result;
+  if (d.result === "admit"){
+    $("rBig").textContent = d.name ? "✅ ADMIT " + d.admits : "✅ VALID";
+    $("rWho").textContent = d.name || "Typed code: check the ticket for how many people";
+    $("rDet").textContent = d.ticket || "";
+    navigator.vibrate && navigator.vibrate(120);
+  } else if (d.result === "used"){
+    $("rBig").textContent = "❌ ALREADY USED";
+    $("rWho").textContent = (d.name || "") + " · admits " + d.admits;
+    $("rDet").textContent = "Scanned at " + time(d.usedAt) + (d.gate ? " · " + d.gate : "");
+    navigator.vibrate && navigator.vibrate([200,100,200]);
+  } else {
+    $("rBig").textContent = "⚠️ NOT VALID";
+    $("rWho").textContent = d.message || "Not a Kitale Colour Festival ticket";
+    $("rDet").textContent = "";
+  }
+}
+
+async function check(code){
+  if (busy) return; busy = true;
+  try { show(await api({code})); refresh(); }
+  catch(e){ show({result:"invalid", message: e.message === "Wrong gate password" ? e.message : "No internet. Try again."}); }
+  busy = false;
+}
+
+async function refresh(){
+  try { const s = await api({stats:true}); $("sT").textContent = s.tickets; $("sP").textContent = s.people; } catch {}
+}
+
+async function startCam(){
+  const v = $("v"), c = $("c"), ctx = c.getContext("2d", {willReadFrequently:true});
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}, audio:false});
+    v.srcObject = stream; await v.play();
+  } catch { $("rBig").textContent = ""; show({result:"invalid", message:"Camera blocked. Allow camera access, or type codes below."}); return; }
+  const tick = () => {
+    if (v.readyState === v.HAVE_ENOUGH_DATA){
+      const w = 480, h = Math.round(480 * v.videoHeight / v.videoWidth);
+      c.width = w; c.height = h; ctx.drawImage(v, 0, 0, w, h);
+      const q = jsQR(ctx.getImageData(0, 0, w, h).data, w, h, {inversionAttempts:"dontInvert"});
+      if (q && q.data){
+        const now = Date.now();
+        if (q.data !== last || now - lastAt > 4000){ last = q.data; lastAt = now; check(q.data); }
+      }
+    }
+    requestAnimationFrame(tick);
+  };
+  tick();
+}
+
+function enter(){
+  $("login").style.display = "none"; $("scanner").style.display = "block";
+  refresh(); setInterval(refresh, 15000); startCam();
+}
+
+$("go").onclick = async () => {
+  KEY = $("pw").value.trim(); GATE = $("gate").value.trim();
+  try { await api({stats:true}); try { sessionStorage.setItem("kcfGateKey", KEY); localStorage.setItem("kcfGate", GATE); } catch {} enter(); }
+  catch(e){ $("loginMsg").textContent = e.message; }
+};
+$("mBtn").onclick = () => {
+  const t = $("manual").value.trim().toUpperCase(); if (!t) return;
+  const code = t.replace(/^KCF-/, "");
+  // Online tickets are KCF-<M-Pesa code>; typed codes are checked as M-Pesa codes.
+  check(["KCF", "KCF-" + code, "", 1, code].join("|"));
+  $("manual").value = "";
+};
+$("logout").onclick = () => { try { sessionStorage.removeItem("kcfGateKey"); } catch {} location.reload(); };
+
+$("gate").value = GATE;
+if (KEY) api({stats:true}).then(enter).catch(() => { $("login").style.display = "block"; });
+else $("login").style.display = "block";
+</script>
+</body>
+</html>
