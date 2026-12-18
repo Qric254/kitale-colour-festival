@@ -9,6 +9,16 @@ export const TICKETS = {
   vvip:    { name: "VIP",         price: 1000, admits: 1 },
 };
 
+// Flash sale: Single drops to 300 from 12pm Fri 18 Dec to 1am Sat 19 Dec (East Africa Time).
+export const FLASH = {
+  start: Date.parse("2026-12-18T12:00:00+03:00"),
+  end:   Date.parse("2026-12-19T01:00:00+03:00"),
+  prices: { early: 300 },
+};
+export const flashOn = (now = Date.now()) => now >= FLASH.start && now < FLASH.end;
+export const priceOf = (id, now = Date.now()) =>
+  flashOn(now) && FLASH.prices[id] != null ? FLASH.prices[id] : TICKETS[id].price;
+
 const env = (k) => {
   // Trim spaces, line breaks and stray quotes that sneak in when keys are pasted.
   const v = String(process.env[k] || "").trim().replace(/^["']|["']$/g, "").trim();
